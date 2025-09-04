@@ -1,0 +1,126 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(120deg, #89f7fe, #66a6ff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Calculator Container */
+.calculator {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 32px 24px 24px 24px;
+  width: 340px;
+  animation: fadeIn 1s;
+}
+
+/* Display */
+.display {
+  background: #222;
+  color: #fff;
+  font-size: 2.2rem;
+  border-radius: 10px;
+  padding: 20px 12px;
+  margin-bottom: 20px;
+  text-align: right;
+  letter-spacing: 1px;
+  min-height: 48px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  animation: slideDown 0.7s;
+  overflow-x: auto;
+}
+
+/* Buttons Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+/* Buttons */
+.btn {
+  padding: 18px 0;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 10px;
+  background: #f0f4ff;
+  color: #222;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.18s;
+  box-shadow: 0 2px 8px rgba(37,117,252,0.08);
+  font-weight: 500;
+  animation: popIn 0.5s;
+}
+
+.btn:hover {
+  background: #0077ff;
+  color: #fff;
+  transform: scale(1.07);
+}
+
+.operator {
+  background: #e0e7ff;
+  color: #0077ff;
+}
+
+.operator:hover {
+  background: #0077ff;
+  color: #fff;
+}
+
+.equals {
+  grid-column: span 2;
+  background: #0077ff;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.3rem;
+  transition: background 0.2s, transform 0.18s;
+}
+
+.equals:hover {
+  background: #0056cc;
+  transform: scale(1.09);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-30px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.7);}
+  to { opacity: 1; transform: scale(1);}
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .calculator {
+    width: 98vw;
+    padding: 16px 4px 12px 4px;
+  }
+  .display {
+    font-size: 1.2rem;
+    padding: 12px 4px;
+  }
+  .btn {
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+}
